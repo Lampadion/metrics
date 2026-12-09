@@ -54,6 +54,9 @@ jobs:
           plugin_languages: yes
           plugin_languages_details: bytes-size, percentage
 
+          # Lines of code
+          plugin_lines: yes
+
           # Repository introduction
           plugin_introduction: yes
 
@@ -72,6 +75,3 @@ jobs:
           plugin_people: yes
           plugin_people_types: contributors, stargazers, watchers
           plugin_contributors: yes
-
-          # Releases
-          plugin_releases: yes

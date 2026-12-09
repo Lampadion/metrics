@@ -50,10 +50,12 @@ jobs:
           config_timezone: Europe/Chisinau
           config_display: large
 
-          # Repository licenses
-          plugin_licenses: yes
-          plugin_licenses_legal: yes
-          plugin_licenses_ratio: yes
+          # Languages
+          plugin_languages: yes
+          plugin_languages_details: bytes-size, percentage
+
+          # Repository introduction
+          plugin_introduction: yes
 
           # Stargazers
           plugin_stargazers: yes
@@ -69,6 +71,7 @@ jobs:
           # Contributors and community
           plugin_people: yes
           plugin_people_types: contributors, stargazers, watchers
+          plugin_contributors: yes
 
           # Releases
           plugin_releases: yes

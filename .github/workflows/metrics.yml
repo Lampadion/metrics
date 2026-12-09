@@ -52,9 +52,7 @@ jobs:
           # Stargazers
           plugin_stargazers: yes
           plugin_stargazers_charts: no
-          plugin_stargazers_worldmap: yes
-          plugin_stargazers_worldmap_token: ${{ secrets.GOOGLE_MAPS_API_KEY }}
-          plugin_stargazers_worldmap_sample: 200
+          plugin_stargazers_worldmap: no
 
           # Issues and pull requests
           plugin_followup: yes

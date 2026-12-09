@@ -1,0 +1,70 @@
+
+name: GitHub Metrics
+
+on:
+  schedule:
+    - cron: "00 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Lampadion Organization
+      - name: Lampadion Organization
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Lampadion
+          template: classic
+          filename: metrics/lampadion.svg
+
+          base: ""
+          config_timezone: Europe/Chisinau
+          config_display: large
+
+          plugin_repositories: yes
+          plugin_repositories_featured: Lampadion/Core
+
+      # Lampadion Core
+      - name: Lampadion Core
+        uses: lowlighter/metrics@v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Lampadion
+          repo: Core
+          template: repository
+          filename: metrics/core.svg
+
+          base: ""
+          config_timezone: Europe/Chisinau
+          config_display: large
+
+          # Repository licenses
+          plugin_licenses: yes
+          plugin_licenses_legal: yes
+          plugin_licenses_ratio: yes
+
+          # Stargazers
+          plugin_stargazers: yes
+          plugin_stargazers_charts: no
+          plugin_stargazers_worldmap: yes
+          plugin_stargazers_worldmap_token: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          plugin_stargazers_worldmap_sample: 200
+
+          # Issues and pull requests
+          plugin_followup: yes
+          plugin_followup_sections: repositories
+          plugin_followup_indepth: yes
+          plugin_followup_archived: no
+
+          # Contributors and community
+          plugin_people: yes
+          plugin_people_types: contributors, stargazers, watchers
+
+          # Releases
+          plugin_releases: yes
